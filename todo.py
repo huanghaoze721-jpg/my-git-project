@@ -17,7 +17,7 @@ def list_tasks() -> None:
     for i, task in enumerate(tasks, start=1):
         mark = "x" if task["done"] else " "
         print(f"{i}. [{mark}] {task['title']}")
-    done_count = sum(1 for task in tasks if not task["done"])
+    done_count = sum(1 for task in tasks if task["done"])
     print(f"進度：{done_count}/{len(tasks)} 已完成")
 
 
