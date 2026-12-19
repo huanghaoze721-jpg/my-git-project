@@ -19,7 +19,16 @@ def list_tasks() -> None:
         print(f"{i}. [{mark}] {task['title']}")
 
 
+def complete_task(index: int) -> None:
+    if 1 <= index <= len(tasks):
+        tasks[index - 1]["done"] = True
+        print(f"已完成：{tasks[index - 1]['title']}")
+    else:
+        print("找不到該編號的事項。")
+
+
 if __name__ == "__main__":
     add_task("完成 Git 作業 Step 1")
     add_task("複習 Python 函式")
+    complete_task(1)
     list_tasks()
