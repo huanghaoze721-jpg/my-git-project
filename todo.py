@@ -24,11 +24,17 @@ def complete_task(index: int) -> None:
         tasks[index - 1]["done"] = True
         print(f"已完成：{tasks[index - 1]['title']}")
     else:
-        print("找不到該編號的事項。")
+      print("找不到該編號的事項。")
+
+
+def delete_task(index: int) -> None:
+    removed = tasks.pop(index - 1)
+    print(f"已刪除：{removed['title']}")
 
 
 if __name__ == "__main__":
     add_task("完成 Git 作業 Step 1")
     add_task("複習 Python 函式")
     complete_task(1)
+    delete_task(2)
     list_tasks()
