@@ -27,8 +27,21 @@ def complete_task(index: int) -> None:
         print("找不到該編號的事項。")
 
 
+def delete_task(index: int) -> None:
+    if not isinstance(index, int) or isinstance(index, bool):
+        print("編號必須為整數。")
+        return
+    if 1 <= index <= len(tasks):
+        removed = tasks.pop(index - 1)
+        print(f"已刪除：{removed['title']}")
+    else:
+        print("找不到該編號的事項，無法刪除。")
+
+
 if __name__ == "__main__":
     add_task("完成 Git 作業 Step 1")
     add_task("複習 Python 函式")
     complete_task(1)
+    delete_task(99)
+    delete_task(2)
     list_tasks()
